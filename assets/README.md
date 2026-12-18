@@ -15,7 +15,7 @@ assets/
 │   ├── task_index.json            # group/slot -> task -> prescreen episode mapping
 │   └── group-XX/task-XX/
 │       ├── 01.mp4                 # ground-truth frames (aligned to rollout range)
-│       ├── 02.mp4                 # EVAC-v1 predicted frames
+│       ├── 02.mp4                 # Scoring backbone predicted frames
 │       ├── 03.mp4                 # latent error |z_pred − z_gt| pooled to 20×32 (magma)
 │       ├── 04.mp4                 # C3 confidence map (RdBu)
 │       ├── 05.mp4                 # risk = 1 − confidence (inferno)
@@ -27,7 +27,7 @@ assets/
 │   ├── episode_index.json
 │   ├── ep130/ ep294/ ep282/ ep325/ ep087/ ep310/   # the six paper episodes
 │   └── extra-01 … extra-04/       # blocks_ranking_size, shake_bottle, hanging_mug, dump_bin_bigbin
-│       └── {gt,base,v1,frame,frame_patch}.mp4
+│       └── {gt,base,frame,frame_patch}.mp4
 └── confidence_eval/               # ten webp diagnostics in five groups
     ├── signal_auroc_auprc.webp           # high-error AUROC/AUPRC (latent & pixel)
     ├── signal_traj_scatter.webp          # trajectory scatter · mean aggregation
@@ -38,7 +38,7 @@ assets/
     ├── probe_tau_localization.webp       # probe-τ sensitivity: localization (wide)
     ├── probe_tau_calibration.webp        # probe-τ sensitivity: calibration (narrow)
     ├── ema_threshold.webp                # EMA threshold band · full run
-    └── ema_threshold_zoom.webp           # EMA threshold band · warmup zoom
+    └── ema_threshold_zoom.webp           # EMA threshold band · first 100 updates
 ```
 
 ## Sources

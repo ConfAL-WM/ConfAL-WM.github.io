@@ -2,9 +2,9 @@
 """Build the project-page qualitative-evolution video sets.
 
 For each paper episode in `1_paper_figure/al_progression_demos/episodes/`, copy +
-re-encode the five synchronized clips into:
+re-encode the four synchronized clips into:
 
-  assets/evolution/<id>/{gt,base,v1,frame,frame_patch}.mp4
+  assets/evolution/<id>/{gt,base,frame,frame_patch}.mp4
 
 Episode ids follow ASSET_PREPARATION.md (ep130, ep294, ...). The ten available
 demos fill the six paper slots plus four extras; the mapping is written to
@@ -41,7 +41,6 @@ SLOTS = {
 FILE_MAP = {
     "gt.mp4": ("ground_truth", "gt_video.mp4"),
     "base.mp4": ("BASE_EVAC", "pred_video.mp4"),
-    "v1.mp4": ("v1", "pred_video.mp4"),
     "frame.mp4": ("v2_frame", "pred_video.mp4"),
     "frame_patch.mp4": ("v2_frame_patch", "pred_video.mp4"),
 }

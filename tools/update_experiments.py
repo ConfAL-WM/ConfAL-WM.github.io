@@ -98,7 +98,7 @@ def chapter():
         ['Decoder','Tuned fixed','0.084181','0.271915','0.00402','0.82237'],
         ['Decoder','EMA','0.084243','0.272314','0.00643','0.82184'],
     ]
-    t9 = table(9, 'Feature and supervision comparison',
+    t9 = table(13, 'Feature and supervision comparison',
         ['Feature','Supervision','Brier ↓','BCE ↓','ECE ↓','AUROC ↑'], rows9,
         'With the same probe size and training setup, decoder features reduce Brier by about 5.93% compared with bottleneck features. EMA and calibrated fixed thresholds perform similarly, with tuned fixed slightly ahead for decoder features.',
         best(rows9, {2:False,3:False,4:False,5:True}))
@@ -119,7 +119,7 @@ def chapter():
         ['0.086840','0.084266','0.00548','0.82235','0.054522'],
     ]
     rows10 = [['Bottleneck' if i<6 else 'Decoder', ranges[i%6], *v] for i,v in enumerate(values10)]
-    t10 = table(10, 'Complete threshold-range ablation',
+    t10 = table(14, 'Complete threshold-range ablation',
         ['Feature','Supervision','Cal. Brier ↓','Test Brier ↓','Test ECE ↓','Test AUROC ↑','Low-noise Brier ↓'], rows10,
         'All 12 fits compare manually chosen, training-quantile, and adaptive threshold ranges. Quantile-based ranges and EMA are much stronger than [0.20, 0.70]; † marks the fixed range selected using calibration data.',
         best(rows10, {2:False,3:False,4:False,5:True,6:False}, [list(range(6)),list(range(6,12))]))
@@ -130,7 +130,7 @@ def chapter():
         ['EMA − fixed (bottleneck)','+0.035','[−0.071, +0.143]','+0.358','[+0.270, +0.449]'],
         ['Feature × supervision','+0.037','[−0.090, +0.170]','−0.374','[−0.562, −0.229]'],
     ]
-    t11 = table(11, 'Paired task-level Brier differences (×10³)',
+    t11 = table(15, 'Paired task-level Brier differences (×10³)',
         ['Contrast','Training noise · Δ','Training noise · 95% CI','Low noise · Δ','Low noise · 95% CI'],rows11,
         'Each task receives equal weight, and the 95% intervals come from 3,000 task-bootstrap resamples at seed 42; negative differences favor the first named configuration. Decoder gains remain clear in both noise ranges, while EMA-versus-fixed differences are much smaller.')
     ablations = subviews('ablations', [
@@ -148,7 +148,7 @@ def chapter():
         ('ema','EMA threshold',pair(
             figure('EMA threshold · full run',old+'ema_threshold.webp',
                 'The lower and upper supervision thresholds adapt to the observed training-error scale. After the early adjustment, the sampling band stays relatively stable instead of remaining at its initial range.'),
-            figure('EMA threshold · warmup zoom',old+'ema_threshold_zoom.webp',
+            figure('EMA threshold · first 100 updates',old+'ema_threshold_zoom.webp',
                 'The first 100 updates show how quickly EMA moves away from its starting bounds. The band settles early, so subsequent thresholds are sampled on a scale that better matches the training errors.'))),
     ])
     rows13 = [
@@ -160,7 +160,7 @@ def chapter():
         ['40%','Confidence','7,298','0.6611','0.8981','0.5987','0.2305','4.47'],
         ['100%','Full pool','18,244','0.6902','0.9030','0.5263','0.2023','4.46'],
     ]
-    t13 = table(13,'Budget sensitivity under 750 updates',
+    t13 = table(20,'Budget sensitivity under 750 updates',
         ['Budget','Selection','Episodes','Reconstruction ↑','Scene ↑','Semantics ↑','Motion ↑','Train GPU-h'],rows13,
         'With the same 750 updates, confidence beats random on all four aggregate scores at the 10% budget; larger budgets bring metric-dependent trade-offs. Training costs stay around 4.44–4.47 GPU-hours, so selecting fewer episodes does not reduce compute in this experiment.',
         best(rows13,{3:True,4:True,5:True,6:True},[[0,1],[2,3],[4,5]]))
@@ -169,14 +169,14 @@ def chapter():
         ['20%','−0.0037 [−0.0186, 0.0112]','−0.0190 [−0.0296, −0.0089]','+0.0768 [0.0119, 0.1425]','−0.0389 [−0.1023, 0.0185]'],
         ['40%','−0.0263 [−0.0411, −0.0120]','+0.0195 [0.0031, 0.0362]','+0.0440 [−0.0164, 0.1021]','+0.0301 [−0.0570, 0.1390]'],
     ]
-    t14 = table(14,'Confidence minus random · paired mean [95% CI]',
+    t14 = table(21,'Confidence minus random · paired mean [95% CI]',
         ['Budget','Δ Reconstruction ↑','Δ Scene ↑','Δ Semantics ↑','Δ Motion ↑'],rows14,
         'Paired episode comparisons show confidence’s clearest advantage at 10%: all four intervals lie above zero. At 20% and 40%, some intervals cross zero or favor random, so the gain is not uniform across budgets and metrics.')
     budget = subviews('budget',[
         ('curves','Budget–performance curves',figure('Figure 21 · Nine metrics across data budgets',new+'fig21-budget-curves.webp',
             'Confidence and random selection receive the same 750 updates, with the full-pool model shown as a reference. More data does not consistently improve every metric under this short schedule, and confidence’s broadest advantage appears at 10%.')),
         ('results','Aggregate results & cost',t13 + '<p class="experiment-footnote">Bold marks the higher score within each confidence/random pair. Reconstruction, Scene and Motion use 62 episodes; CLIP/BLEU use 56, and Semantics averages the available component means.</p>'),
-        ('paired','Paired differences',t14 + '<p class="experiment-footnote">10,000 episode-bootstrap resamples. Reconstruction, Scene and Motion use 62 common episodes; Semantics uses the 56-episode intersection, so paired differences can differ slightly from subtracting Table 13.</p>'),
+        ('paired','Paired differences',t14 + '<p class="experiment-footnote">10,000 episode-bootstrap resamples. Reconstruction, Scene and Motion use 62 common episodes; Semantics uses the 56-episode intersection, so paired differences can differ slightly from subtracting Table 20.</p>'),
     ])
     chips = ('<div class="metric-chips"><span class="chip">Patch / Frame / Task Spearman <b>0.540 / 0.590 / 0.595</b></span>'
              '<span class="chip">Top-5% patch AUROC <b>0.761</b></span><span class="chip">Adjacent-frame top-region IoU <b>0.740</b></span>'
@@ -186,7 +186,7 @@ def chapter():
         ('ablations','Feature &amp; Threshold Ablations',
          '<p class="experiment-protocol">Appendix B.3 · How feature choice and threshold supervision affect confidence quality.</p>'+ablations),
         ('budget','Data-Budget Sensitivity',
-         '<p class="experiment-protocol">Appendix B.5 · Confidence versus random selection across data budgets, with the same training steps.</p>'+budget),
+         '<p class="experiment-protocol">Appendix B.6 · Confidence versus random selection across data budgets, with the same training steps.</p>'+budget),
     ]
     buttons, panels = [], []
     for i,(key,label,content) in enumerate(parts):

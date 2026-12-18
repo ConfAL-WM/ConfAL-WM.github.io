@@ -24,7 +24,6 @@ SEEDS = ["42", "3407", "123"]
 
 # figure-6 variant keys -> eval json stem ('' seed suffix = seed 42)
 KEYS = [
-    "warmup",
     "random",
     "roboreward_mean_risk_none",
     "gvl_mean_risk_none",
@@ -49,12 +48,12 @@ MAP = {
     "ewmbench.Semantics": ("Semantics", 1.0 / 3.0),
 }
 
-SHARED = {"warmup": "warmup_none", "random": "random_random_none"}
+
 
 
 def json_for(key: str, seed: str) -> Path:
-    if key in SHARED:
-        return EVAL / f"{SHARED[key]}.json"
+    if key == "random":
+        key = "random_random_none"
     return EVAL / f"{key}_{seed}.json" if seed != "42" else EVAL / f"{key}.json"
 
 

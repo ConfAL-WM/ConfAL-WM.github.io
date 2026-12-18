@@ -36,6 +36,9 @@ AGG_FIELDS = {
 
 def main() -> None:
     html = PAGE.read_text()
+    if '"bootstrap":' not in html:
+        print("The page reports differences from Base EVAC. No legacy intervals to fill.")
+        return
     m = re.search(r'"bootstrap":(\{.*?\}),"evolution":', html, re.S)
     boot = json.loads(m.group(1))
 

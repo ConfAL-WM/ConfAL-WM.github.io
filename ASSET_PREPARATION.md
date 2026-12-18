@@ -33,7 +33,6 @@ ConfAL-WM.github.io/
     │   ├── ep130/
     │   │   ├── gt.mp4
     │   │   ├── base.mp4
-    │   │   ├── v1.mp4
     │   │   ├── frame.mp4
     │   │   └── frame_patch.mp4
     │   ├── ep294/
@@ -164,17 +163,16 @@ stack bowls three   ep087
 turn switch          ep310
 ```
 
-Each episode needs five synchronized videos:
+Each episode needs four synchronized videos:
 
 ```text
 gt.mp4
 base.mp4
-v1.mp4
 frame.mp4
 frame_patch.mp4
 ```
 
-The corresponding Table-9-style metrics are already embedded. The page renders them as a **compact responsive table** beside each five-video episode strip. No additional metric-table asset is required. The table automatically fits the available width and highlights the hovered row with a subtle gray background.
+The corresponding per-episode metrics are already embedded. The page renders them as a **compact responsive table** beside each four-video episode strip. No additional metric-table asset is required. The table automatically fits the available width and highlights the hovered row with a subtle gray background.
 
 The evolution gallery uses five cyclic groups of six episodes. Group 1 is the six paper episodes. For extra episodes, create folders such as `assets/evolution/extra-01/` and replace the placeholder names, IDs, and metrics in the JavaScript. The large Previous / Next buttons and the progress slider control the group.
 
@@ -207,21 +205,21 @@ No binary assets are needed locally; replace the TODO links with Hugging Face / 
 
 ### Models planned on the page
 
-1. EVAC Warmup v1
-2. EVAC-v2 — weighting None
-3. EVAC-v2 — weighting Frame
-4. EVAC-v2 — weighting Frame + Patch
+1. EVAC scoring backbone
+2. EVAC — weighting None
+3. EVAC — weighting Frame
+4. EVAC — weighting Frame + Patch
 5. Confidence Probe — RoboTwin2.0
 6. Confidence Probe — AgiBot World
 7. YOLO — RoboTwin2.0 trajectory detector
 
 ### Data / evaluation artifacts planned on the page
 
-1. **50-task prescreen package** — EVAC-v1 inference, confidence scores / risk maps, and JSON metadata.
-2. **EVAC-v2 training · inference + JSON** — precomputed inference outputs and episode metadata for the selected training pool.
-3. **EVAC-v2 training · dense confidence + JSON** — dense confidence/risk outputs and scoring metadata used for confidence-guided retraining.
-4. **Baseline selection · v1 inference results** — v1 inference results for samples selected by other acquisition baselines.
-5. **Baseline weighting · v2 frame-scoring data** — frame-level scoring artifacts used by the additional-weighting baselines.
+1. **50-task prescreen package** — Scoring backbone inference, confidence scores / risk maps, and JSON metadata.
+2. **EVAC training · inference + JSON** — precomputed inference outputs and episode metadata for the selected training pool.
+3. **EVAC training · dense confidence + JSON** — dense confidence/risk outputs and scoring metadata used for confidence-guided retraining.
+4. **Baseline selection · scoring backbone predictions** — scoring backbone predictions for samples selected by other acquisition baselines.
+5. **Baseline weighting · frame-scoring data** — frame-level scoring artifacts used by the additional-weighting baselines.
 6. **YOLO RoboTwin2.0 annotations** — robot-arm trajectory labels derived from RoboTwin2.0 action conditions.
 7. **Evaluation tables & bootstrap JSON** — mean / seed-wise metrics and pooled paired-bootstrap statistics.
 
@@ -293,5 +291,5 @@ No npm, bundler, or build step is required.
 - The evolution "Episode metrics" side tables use the **aggregate** columns
   (Reconstruction = (PSNR+SSIM)/2, Scene, Semantics, Motion) from
   `1_paper_figure/al_progression_demos/DELIVERY_SUMMARY.md` — the same source the
-  paper's Table-9-style numbers come from.
+  paper's per-episode numbers come from.
 

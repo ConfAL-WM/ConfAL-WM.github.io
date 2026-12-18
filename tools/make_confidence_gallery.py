@@ -5,7 +5,7 @@ Renders, per prescreen episode, six synchronized H.264 clips for each space:
 
   pixel space (view = "pixel")
   01.mp4  ground-truth frame            (dataset frames, aligned to pred range)
-  02.mp4  predicted frame               (EVAC-v1 rollout frames)
+  02.mp4  predicted frame               (Scoring backbone rollout frames)
   03.mp4  predicted latent error        (|latent_pred - latent_gt| pooled to [T,20,32], magma)
   04.mp4  predicted confidence          (C3 conf_map, RdBu)
   05.mp4  predicted risk                (1 - conf, inferno)
